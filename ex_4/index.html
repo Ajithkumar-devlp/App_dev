@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow — Layout Manager Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">⚡ TaskFlow</div>
+    <nav class="nav-links">
+      <button class="nav-btn active" data-panel="dashboard">Dashboard</button>
+      <button class="nav-btn" data-panel="kanban">Kanban</button>
+      <button class="nav-btn" data-panel="calendar">Calendar</button>
+    </nav>
+    <div class="topbar-actions">
+      <button id="themeToggle" title="Toggle Theme">🌙</button>
+      <button id="addTaskBtn">+ New Task</button>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <ul class="sidebar-menu">
+        <li class="menu-item active" data-filter="all">📋 All Tasks</li>
+        <li class="menu-item" data-filter="todo">🔵 To Do</li>
+        <li class="menu-item" data-filter="inprogress">🟡 In Progress</li>
+        <li class="menu-item" data-filter="done">🟢 Done</li>
+        <li class="menu-item" data-filter="high">🔴 High Priority</li>
+      </ul>
+      <div class="sidebar-stats">
+        <div class="stat-box"><span id="statTotal">0</span><small>Total</small></div>
+        <div class="stat-box"><span id="statDone">0</span><small>Done</small></div>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="content" id="mainContent">
+
+      <!-- DASHBOARD PANEL -->
+      <section class="panel active" id="panel-dashboard">
+        <div class="panel-header">
+          <h2>Dashboard</h2>
+          <div class="layout-switcher">
+            <button class="layout-btn active" data-layout="grid" title="Grid Layout">⊞</button>
+            <button class="layout-btn" data-layout="list" title="List Layout">☰</button>
+            <button class="layout-btn" data-layout="masonry" title="Masonry Layout">⊟</button>
+          </div>
+        </div>
+        <div class="task-container grid-layout" id="taskContainer"></div>
+      </section>
+
+      <!-- KANBAN PANEL -->
+      <section class="panel" id="panel-kanban">
+        <div class="panel-header"><h2>Kanban Board</h2></div>
+        <div class="kanban-board">
+          <div class="kanban-col" data-status="todo">
+            <div class="kanban-col-header">🔵 To Do</div>
+            <div class="kanban-cards" id="kanban-todo"></div>
+          </div>
+          <div class="kanban-col" data-status="inprogress">
+            <div class="kanban-col-header">🟡 In Progress</div>
+            <div class="kanban-cards" id="kanban-inprogress"></div>
+          </div>
+          <div class="kanban-col" data-status="done">
+            <div class="kanban-col-header">🟢 Done</div>
+            <div class="kanban-cards" id="kanban-done"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR PANEL -->
+      <section class="panel" id="panel-calendar">
+        <div class="panel-header">
+          <h2>Calendar View</h2>
+          <div class="cal-nav">
+            <button id="calPrev">‹</button>
+            <span id="calMonthLabel"></span>
+            <button id="calNext">›</button>
+          </div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="taskModal">
+      <div class="modal-header">
+        <h3 id="modalTitle">New Task</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <form id="taskForm">
+        <label>Title
+          <input type="text" id="taskTitle" placeholder="Task title..." required />
+        </label>
+        <label>Description
+          <textarea id="taskDesc" placeholder="Details..." rows="3"></textarea>
+        </label>
+        <div class="form-row">
+          <label>Status
+            <select id="taskStatus">
+              <option value="todo">To Do</option>
+              <option value="inprogress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label>Priority
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <label>Due Date
+          <input type="date" id="taskDate" />
+        </label>
+        <div class="form-actions">
+          <button type="button" id="cancelBtn">Cancel</button>
+          <button type="submit" id="saveBtn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

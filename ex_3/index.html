@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskTimer — Daily Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">⏱</span>
+        <span class="logo-text">TaskTimer</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-filter="all">All Tasks</button>
+        <button class="nav-btn" data-filter="active">In Progress</button>
+        <button class="nav-btn" data-filter="completed">Completed</button>
+        <button class="nav-btn" data-filter="overdue">Overdue</button>
+      </nav>
+
+      <div class="stats">
+        <h3>Today's Stats</h3>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-total">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-done">0</span>
+            <span class="stat-label">Done</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-active">0</span>
+            <span class="stat-label">Active</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-overdue">0</span>
+            <span class="stat-label">Overdue</span>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-label" id="progress-label">0% complete</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="header">
+        <div>
+          <h1>Daily Tasks</h1>
+          <p class="date" id="today-date"></p>
+        </div>
+        <button class="btn-primary" id="open-modal">+ New Task</button>
+      </header>
+
+      <div class="task-list" id="task-list">
+        <div class="empty-state" id="empty-state">
+          <span>📋</span>
+          <p>No tasks yet. Add one to get started!</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">New Task</h2>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <form id="task-form">
+        <div class="form-group">
+          <label>Task Name</label>
+          <input type="text" id="task-name" placeholder="What needs to be done?" required />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="task-desc" placeholder="Optional details..." rows="2"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="task-category">
+              <option value="work">Work</option>
+              <option value="personal">Personal</option>
+              <option value="health">Health</option>
+              <option value="learning">Learning</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Time Limit</label>
+          <div class="time-inputs">
+            <div class="time-field">
+              <input type="number" id="time-hours" min="0" max="23" value="0" placeholder="0" />
+              <span>hrs</span>
+            </div>
+            <div class="time-field">
+              <input type="number" id="time-minutes" min="0" max="59" value="25" placeholder="25" />
+              <span>min</span>
+            </div>
+            <div class="time-field">
+              <input type="number" id="time-seconds" min="0" max="59" value="0" placeholder="0" />
+              <span>sec</span>
+            </div>
+          </div>
+          <div class="quick-times">
+            <button type="button" class="quick-btn" data-min="5">5m</button>
+            <button type="button" class="quick-btn" data-min="15">15m</button>
+            <button type="button" class="quick-btn" data-min="25">25m</button>
+            <button type="button" class="quick-btn" data-min="45">45m</button>
+            <button type="button" class="quick-btn" data-min="60">1h</button>
+            <button type="button" class="quick-btn" data-min="90">1.5h</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancel-btn">Cancel</button>
+          <button type="submit" class="btn-primary" id="save-btn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="notification" id="notification"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Calendar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="logo">📅 TaskCal</span>
+      </div>
+
+      <div class="mini-calendar" id="miniCal"></div>
+
+      <div class="task-form">
+        <h3>Add Task</h3>
+        <input type="text" id="taskTitle" placeholder="Task title..." maxlength="60" />
+        <textarea id="taskDesc" placeholder="Description (optional)..." rows="2"></textarea>
+        <select id="taskPriority">
+          <option value="low">🟢 Low</option>
+          <option value="medium" selected>🟡 Medium</option>
+          <option value="high">🔴 High</option>
+        </select>
+        <input type="time" id="taskTime" />
+        <button id="addTaskBtn" onclick="addTask()">+ Add Task</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-num" id="totalTasks">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="doneTasks">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="pendingTasks">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="cal-header">
+        <button class="nav-btn" onclick="changeMonth(-1)">&#8249;</button>
+        <div class="header-center">
+          <h2 id="monthYear"></h2>
+          <button class="today-btn" onclick="goToday()">Today</button>
+        </div>
+        <button class="nav-btn" onclick="changeMonth(1)">&#8250;</button>
+      </header>
+
+      <div class="view-toggle">
+        <button class="view-btn active" id="btnMonth" onclick="setView('month')">Month</button>
+        <button class="view-btn" id="btnWeek" onclick="setView('week')">Week</button>
+        <button class="view-btn" id="btnDay" onclick="setView('day')">Day</button>
+      </div>
+
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </main>
+
+    <!-- Task Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <h3 id="modalDate"></h3>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="modalTaskList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

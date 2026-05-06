@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LibraryHub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text">LibraryHub</span>
+    </div>
+    <nav>
+      <a href="#" class="nav-item active" data-page="catalog">
+        <span>🔍</span> Catalog
+      </a>
+      <a href="#" class="nav-item" data-page="checkout">
+        <span>📤</span> My Checkouts
+      </a>
+      <a href="#" class="nav-item" data-page="reservations">
+        <span>🔖</span> Reservations
+      </a>
+      <a href="#" class="nav-item" data-page="history">
+        <span>📋</span> History
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="student-card">
+        <div class="avatar" id="studentAvatar">JS</div>
+        <div class="student-info">
+          <div class="student-name" id="studentName">Loading...</div>
+          <div class="student-id" id="studentId">ID: ---</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="page-title" id="pageTitle">Book Catalog</h1>
+        <p class="page-subtitle" id="pageSubtitle">Browse and borrow from our collection</p>
+      </div>
+      <div class="header-right">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search books, authors..." />
+        </div>
+        <div class="filter-group">
+          <select id="genreFilter">
+            <option value="">All Genres</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+            <option value="Technology">Technology</option>
+            <option value="Philosophy">Philosophy</option>
+            <option value="Mathematics">Mathematics</option>
+          </select>
+          <select id="statusFilter">
+            <option value="">All Status</option>
+            <option value="available">Available</option>
+            <option value="checked_out">Checked Out</option>
+            <option value="reserved">Reserved</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <div id="page-catalog" class="page active">
+      <div class="stats-bar">
+        <div class="stat"><span id="totalBooks">0</span><label>Total Books</label></div>
+        <div class="stat"><span id="availableBooks">0</span><label>Available</label></div>
+        <div class="stat"><span id="checkedOutBooks">0</span><label>Checked Out</label></div>
+        <div class="stat"><span id="reservedBooks">0</span><label>Reserved</label></div>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+    </div>
+
+    <div id="page-checkout" class="page">
+      <div class="section-header">Active Checkouts</div>
+      <div id="checkoutList" class="list-container"></div>
+    </div>
+
+    <div id="page-reservations" class="page">
+      <div class="section-header">My Reservations</div>
+      <div id="reservationList" class="list-container"></div>
+    </div>
+
+    <div id="page-history" class="page">
+      <div class="section-header">Borrowing History</div>
+      <div id="historyList" class="list-container"></div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kg to Pounds Converter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>kg to Pounds Converter</h1>
+      <div class="converter">
+        <label for="kg-input">Weight in kilograms (kg)</label>
+        <input type="number" id="kg-input" min="0" step="any" placeholder="Enter kg" />
+        <output id="result-display" for="kg-input" aria-live="polite"></output>
+        <p id="error-msg" role="alert" aria-live="assertive"></p>
+      </div>
+    </main>
+    <script src="converter.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
